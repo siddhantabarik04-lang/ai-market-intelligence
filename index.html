@@ -1,0 +1,229 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Market Intelligence Pro</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#07111f;color:#e8f0fc;font-family:Arial,sans-serif}
+header{background:#101e30;padding:16px;border-bottom:1px solid #263c56;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.logo{font-size:21px;font-weight:bold;color:#42dca0}
+nav{display:flex;gap:8px;padding:12px;overflow-x:auto;background:#0c1929}
+nav button{background:#182b40;color:#dce9f7;border:1px solid #30465f;padding:11px 15px;border-radius:8px;white-space:nowrap}
+button{cursor:pointer}
+nav button.active{background:#087cbd}
+main{padding:14px;max-width:1500px;margin:auto}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.panel{background:#102036;border:1px solid #29415e;border-radius:12px;padding:15px;min-width:0}
+.panel h3{margin:0 0 14px;color:#a9c8e9;font-size:15px}
+.big{font-size:25px;font-weight:bold}
+.green{color:#36df9a}.red{color:#ff6474}.yellow{color:#ffd166}
+.muted{color:#91a7bf;font-size:12px}
+.stat{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #233950;font-size:13px;gap:8px}
+.chart{grid-column:span 2}
+.chart svg{width:100%;height:auto;display:block;background:#091626;border-radius:8px}
+.chart-label{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:10px 0}
+.signal{font-size:22px;font-weight:bold;padding:12px;border-radius:8px;text-align:center;background:#10452f;color:#49e9a4}
+.wide{grid-column:span 2}
+.tag{display:inline-block;padding:5px 9px;border-radius:6px;background:#193b50;font-size:12px;margin:3px}
+.bar{height:9px;background:#293d52;border-radius:9px;overflow:hidden;margin:8px 0}
+.bar span{display:block;height:100%;background:#26d69a}
+footer{text-align:center;color:#8298b1;padding:20px;font-size:12px}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.chart,.wide{grid-column:span 2}}
+@media(max-width:480px){main{padding:8px}.grid{gap:8px}.panel{padding:11px}.big{font-size:20px}header{padding:12px}}
+</style>
+</head>
+<body>
+<header>
+ <div>
+  <div class="logo">◈ AI MARKET INTELLIGENCE PRO</div>
+  <div class="muted">PRICE · ORDER FLOW · VOLUME · IV · GREEKS · BTST</div>
+ </div>
+ <div><span class="green">● DEMO MODE</span> &nbsp; <span id="clock">--:--:--</span></div>
+</header>
+
+<nav>
+ <button class="active" onclick="showTab('dashboard',this)">Dashboard</button>
+ <button onclick="showTab('intraday',this)">Intraday</button>
+ <button onclick="showTab('forecast',this)">Daily Forecast</button>
+ <button onclick="showTab('options',this)">Options</button>
+ <button onclick="showTab('btst',this)">BTST / STBT</button>
+ <button onclick="showTab('strategies',this)">Strategies</button>
+ <button onclick="showTab('backtest',this)">Backtest</button>
+</nav>
+
+<main>
+<div id="dashboard">
+ <div class="grid">
+  <section class="panel">
+   <h3>MARKET PRICE · NIFTY 50</h3>
+   <div class="big" id="price">24,317.60</div>
+   <div class="green">▲ +182.40 (+0.76%)</div>
+   <div class="muted">Illustrative demo price</div>
+  </section>
+
+  <section class="panel">
+   <h3>AI MARKET BIAS</h3>
+   <div class="big green">BULLISH</div>
+   <div class="muted">Demo assessment only</div>
+   <div class="bar"><span style="width:78%"></span></div>
+   <b>Illustrative score: 78/100</b>
+  </section>
+
+  <section class="panel">
+   <h3>MARKET TREND</h3>
+   <div class="big green">UPTREND</div>
+   <div class="muted">Demo market structure</div>
+   <div class="tag">Momentum: Strong</div>
+   <div class="tag">Regime: Trending</div>
+  </section>
+
+  <section class="panel">
+   <h3>MARKET RISK</h3>
+   <div class="big yellow">MODERATE</div>
+   <div class="muted">Risk assessment placeholder</div>
+  </section>
+
+  <section class="panel chart">
+   <h3>NIFTY 50 · PRICE CHART</h3>
+   <div class="chart-label">
+    <span class="green">▲ Bullish demo</span>
+    <span class="muted">5 Minute · Simulated candles</span>
+   </div>
+   <svg viewBox="0 0 650 300" role="img" aria-label="Illustrative candlestick chart">
+    <defs>
+     <pattern id="lines" width="65" height="50" patternUnits="userSpaceOnUse">
+      <path d="M65 0H0V50" fill="none" stroke="#203650" stroke-width="1"/>
+     </pattern>
+    </defs>
+    <rect width="650" height="300" fill="url(#lines)"/>
+    <path d="M0 240 L80 210 L160 220 L240 160 L320 180 L400 110 L480 135 L560 65 L650 80" fill="none" stroke="#20d99b" stroke-width="2" opacity=".7"/>
+    <g stroke-width="2">
+     <path d="M30 205V255 M60 190V235 M90 195V245 M120 165V220 M150 175V225 M180 145V200 M210 150V205 M240 120V180 M270 135V190 M300 120V175 M330 95V155 M360 105V165 M390 85V145 M420 90V150 M450 65V130 M480 80V145 M510 55V115 M540 40V100 M570 48V115 M600 35V90 M630 40V100" stroke="#32dfa0"/>
+     <g fill="#20ce92">
+      <rect x="24" y="215" width="12" height="24"/><rect x="54" y="205" width="12" height="19"/><rect x="84" y="205" width="12" height="26"/><rect x="114" y="180" width="12" height="25"/><rect x="144" y="185" width="12" height="22"/><rect x="174" y="155" width="12" height="28"/><rect x="204" y="160" width="12" height="25"/><rect x="234" y="135" width="12" height="25"/><rect x="264" y="150" width="12" height="22"/><rect x="294" y="135" width="12" height="25"/><rect x="324" y="110" width="12" height="25"/><rect x="354" y="120" width="12" height="24"/><rect x="384" y="100" width="12" height="25"/><rect x="414" y="105" width="12" height="24"/><rect x="444" y="80" width="12" height="25"/><rect x="474" y="95" width="12" height="24"/><rect x="504" y="65" width="12" height="24"/><rect x="534" y="50" width="12" height="23"/><rect x="564" y="60" width="12" height="22"/><rect x="594" y="45" width="12" height="23"/><rect x="624" y="52" width="12" height="22"/>
+     </g>
+    </g>
+    <path d="M0 150H650" stroke="#ffd166" stroke-dasharray="6 5"/>
+    <text x="8" y="140" fill="#ffd166" font-size="12">Illustrative resistance</text>
+    <text x="8" y="285" fill="#91a7bf" font-size="12">Simulated chart — not live market data</text>
+   </svg>
+   <div class="chart-label"><span class="green">BUY setup: Demo</span><span class="red">SL: Demo</span><span class="yellow">Targets: Demo</span></div>
+  </section>
+
+  <section class="panel">
+   <h3>AI ANALYSIS · WHY?</h3>
+   <div class="stat">Buyer pressure <b class="green">High*</b></div>
+   <div class="stat">Price response <b class="green">Positive*</b></div>
+   <div class="stat">Volume <b>Confirming*</b></div>
+   <div class="stat">Trend <b class="green">Bullish*</b></div>
+   <p class="muted">*Illustrative demo values, not calculated from a live feed.</p>
+  </section>
+
+  <section class="panel">
+   <h3>TRADE SIGNAL</h3>
+   <div class="signal">BUY · DEMO</div>
+   <div class="stat">Entry <b>24,205</b></div>
+   <div class="stat">Stop Loss <b class="red">24,150</b></div>
+   <div class="stat">Target 1 <b class="green">24,260</b></div>
+   <div class="stat">Target 2 <b class="green">24,320</b></div>
+   <p class="muted">Not a real trading recommendation.</p>
+  </section>
+
+  <section class="panel">
+   <h3>ORDER FLOW</h3>
+   <div class="stat">Buyer aggression <b class="green">56.8%*</b></div>
+   <div class="bar"><span style="width:57%"></span></div>
+   <div class="stat">Seller aggression <b class="red">43.2%*</b></div>
+   <div class="bar"><span style="width:43%;background:#fa6474"></span></div>
+   <div class="stat">Delta <b>+300*</b></div>
+  </section>
+
+  <section class="panel">
+   <h3>OPTIONS GREEKS</h3>
+   <div class="stat">IV <b>14.62%*</b></div>
+   <div class="stat">Delta <b>0.56*</b></div>
+   <div class="stat">Gamma <b>0.012*</b></div>
+   <div class="stat">Theta <b>-4.25*</b></div>
+   <div class="stat">Vega <b>8.32*</b></div>
+  </section>
+
+  <section class="panel">
+   <h3>DAILY FORECAST</h3>
+   <div class="big">24,150–24,360</div>
+   <div class="green">Bullish scenario*</div>
+   <div class="muted">Illustrative expected range</div>
+  </section>
+
+  <section class="panel">
+   <h3>BTST / STBT</h3>
+   <div class="big yellow">WAIT</div>
+   <div class="muted">Requires closing data and overnight risk assessment.</div>
+  </section>
+ </div>
+</div>
+
+<div id="intraday" hidden class="panel">
+ <h2>Intraday Analysis</h2>
+ <p>Trend, breakout, pullback, entry, exit and reversal analysis modules.</p>
+ <div class="tag">HH / HL</div><div class="tag">LH / LL</div><div class="tag">BOS</div><div class="tag">CHoCH</div>
+</div>
+
+<div id="forecast" hidden class="panel">
+ <h2>Daily Level Forecast</h2>
+ <p>Expected range, support, resistance, breakout and breakdown scenarios.</p>
+ <p>Forecasts will require historical and live market data.</p>
+</div>
+
+<div id="options" hidden class="panel">
+ <h2>Options Intelligence</h2>
+ <p>IV, Delta, Gamma, Theta, Vega, option premiums and ATM analysis.</p>
+</div>
+
+<div id="btst" hidden class="panel">
+ <h2>BTST / STBT Engine</h2>
+ <p>Closing strength, trend, momentum, overnight risk and next-day scenarios.</p>
+</div>
+
+<div id="strategies" hidden class="panel">
+ <h2>Multi-Strategy Engine</h2>
+ <div class="stat">Price Action <b>Pending implementation</b></div>
+ <div class="stat">Order Flow <b>Pending implementation</b></div>
+ <div class="stat">Volume Analysis <b>Pending implementation</b></div>
+ <div class="stat">IV & Greeks <b>Pending implementation</b></div>
+ <div class="stat">Market Regime <b>Pending implementation</b></div>
+ <div class="stat">Reversal Engine <b>Pending implementation</b></div>
+</div>
+
+<div id="backtest" hidden class="panel">
+ <h2>Backtesting & Performance</h2>
+ <p>Backtest historical strategies before trusting their signals.</p>
+ <div class="stat">Win Rate <b>Not yet measured</b></div>
+ <div class="stat">Profit Factor <b>Not yet measured</b></div>
+ <div class="stat">Maximum Drawdown <b>Not yet measured</b></div>
+ <div class="stat">False Signals <b>Not yet measured</b></div>
+</div>
+</main>
+
+<footer>
+ AI MARKET INTELLIGENCE PRO · DEMO VERSION · NO LIVE DATA CONNECTED
+</footer>
+
+<script>
+function showTab(id,button){
+ document.querySelectorAll('main>div').forEach(el=>el.hidden=true);
+ document.getElementById(id).hidden=false;
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ button.classList.add('active');
+}
+function updateClock(){
+ document.getElementById('clock').textContent=
+ new Date().toLocaleTimeString('en-IN',{timeZone:'Asia/Kolkata'});
+}
+updateClock();
+setInterval(updateClock,1000);
+</script>
+</body>
+</html>
